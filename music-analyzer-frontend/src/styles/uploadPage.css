@@ -1,0 +1,21 @@
+.upload-page {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.upload-page-content {
+    width: 100%;
+    max-width: 700px;
+}
+
+.upload-page-content h1 {
+    margin-bottom: 12px;
+}
+
+.upload-page-content p {
+    margin-bottom: 24px;
+    color: #555;
+}

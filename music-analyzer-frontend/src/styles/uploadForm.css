@@ -1,0 +1,144 @@
+.upload-form-wrapper {
+    width: 100%;
+}
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.upload-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.upload-input {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #f9fafb;
+}
+
+.selected-file-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background-color: #f9fafb;
+}
+
+.selected-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.selected-file-name {
+    margin: 0;
+    font-weight: 600;
+    color: #111827;
+}
+
+.selected-file-size {
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.remove-file-button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ef4444;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.remove-file-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.audio-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.audio-preview h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #111827;
+}
+
+.audio-player {
+    width: 100%;
+}
+
+.upload-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-progress-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.upload-progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.upload-progress-fill {
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.upload-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.analyze-button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.analyze-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "music-app-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix music-analyzer-frontend run dev",
+    "build": "npm --prefix music-analyzer-frontend run build",
+    "lint": "npm --prefix music-analyzer-frontend run lint",
+    "preview": "npm --prefix music-analyzer-frontend run preview"
+  }
+}

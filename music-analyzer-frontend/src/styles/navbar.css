@@ -1,0 +1,40 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: var(--bg-light);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 16px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #374151;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.nav-link:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+  /* Active route */
+.nav-link.active {
+    color:var(--primary-color);
+    font-weight: 600;
+    background-color: #e0edff;
+}
