@@ -1,0 +1,41 @@
+.result-page {
+    min-height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 60px 20px;
+}
+
+.result-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    color: #111827;
+    padding: 32px;
+    border-radius: 16px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.result-box {
+    border: 1px solid #e5e7eb;
+    padding: 24px;
+    border-radius: 12px;
+    background: #f9fafb;
+}
+
+.comparison-box {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 12px;
+    background: #eff6ff;
+}
+
+.result-box h2,
+.comparison-box h2 {
+    margin-bottom: 16px;
+}
