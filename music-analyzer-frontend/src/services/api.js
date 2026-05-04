@@ -31,7 +31,7 @@ export const analyzeAudio=async (file) =>{
 };
 
 //compare audio
-export const compareAudio=async (userAudio, originalAudio) =>{
+export const compareAudio=async (userAudio, originalAudio,onUploadProgress) =>{
   const formData = new FormData();
   formData.append('userAudio', userAudio);
   formData.append('originalAudio', originalAudio);
@@ -39,12 +39,13 @@ export const compareAudio=async (userAudio, originalAudio) =>{
     headers: {
       'Content-Type': 'multipart/form-data',
     },
+    onUploadProgress,
   });
   return response.data;
 };
 
 //get analysis history
-export const getAnalysisHistory=async () =>{
-  const response = await api.get('/api/audio/history');
+export const getAnalysisHistory = async () => {
+  const response = await api.get('/api/analysis/history');
   return response.data;
 };

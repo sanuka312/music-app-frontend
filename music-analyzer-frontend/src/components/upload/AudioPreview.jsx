@@ -17,6 +17,7 @@ function AudioPreview({ file }) {
     }
 
     const pendingRevokeTimeouts = pendingRevokeTimeoutsRef.current;
+    //checks if the audioUrl is already in the map and if it is, it clears the timeout and deletes the audioUrl from the map
     const existingTimeoutId = pendingRevokeTimeouts.get(audioUrl);
     if (existingTimeoutId) {
       clearTimeout(existingTimeoutId);
@@ -24,6 +25,7 @@ function AudioPreview({ file }) {
     }
 
     return () => {
+      //sets a timeout to revoke the audioUrl after 150ms
       const timeoutId = setTimeout(() => {
         URL.revokeObjectURL(audioUrl);
         pendingRevokeTimeouts.delete(audioUrl);

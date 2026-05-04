@@ -1,9 +1,20 @@
+import { useEffect, useState } from 'react'
 import Navbar from '../components/common/Navbar'
-import { useAnalysisContext } from '../context/useAnalysisContext'
+import { getAnalysisHistory } from '../services/api'
 import '../styles/history.css'
 
 function HistoryPage() {
-  const { analysisHistory, clearHistory } = useAnalysisContext()
+  const [history, setHistory] = useState([])
+
+  useEffect(() => {
+    const loadHistory = async () => {
+      const response = await getAnalysisHistory()
+      // API may return { data: [...] } or a plain array; getAnalysisHistory() is already response.data from axios
+      setHistory(Array.isArray(response) ? response : response?.data ?? [])
+    }
+
+    loadHistory()
+  }, [])
 
   return (
     <div>
@@ -13,35 +24,44 @@ function HistoryPage() {
         <div className="history-header">
           <div>
             <h1>Analysis History</h1>
-            <p>View your previous audio analysis results.</p>
+            <p>View your previous pitch comparison results.</p>
           </div>
-
-          {analysisHistory.length > 0 && (
-            <button className="clear-history-button" onClick={clearHistory}>
-              Clear History
-            </button>
-          )}
         </div>
 
-        {analysisHistory.length === 0 ? (
+        {history.length === 0 ? (
           <div className="empty-history">
             <h2>No history found</h2>
-            <p>Upload and analyze an audio file to see your history here.</p>
+            <p>Upload and compare audio files to see your history here.</p>
           </div>
         ) : (
           <div className="history-list">
-            {analysisHistory.map((item, index) => (
-              <div className="history-card" key={`${item.fileName}-${index}`}>
-                <h3>{item.fileName || `Audio ${index + 1}`}</h3>
+            {history.map((item, index) => {
+              const userAnalysis = item.userAnalysis || {}
+              const originalAnalysis = item.originalAnalysis || {}
 
-                <p><span>Pitch:</span> {item.pitch || 'N/A'}</p>
-                <p><span>Note:</span> {item.note || 'N/A'}</p>
-                <p><span>Scale:</span> {item.scale || 'N/A'}</p>
-                <p><span>Duration:</span> {item.duration || 'N/A'}</p>
+              return (
+                <div className="history-card" key={`${item.uploadedAt ?? item.id}-${index}`}>
+                  <h3>Comparison {index + 1}</h3>
 
-                <small>{item.uploadedAt || 'No upload date'}</small>
-              </div>
-            ))}
+                  <p><span>Your Audio:</span> {item.userFileName || 'N/A'}</p>
+                  <p><span>Original Audio:</span> {item.originalFileName || 'N/A'}</p>
+
+                  <p><span>Your Pitch:</span> {userAnalysis.pitch || 'N/A'}</p>
+                  <p><span>Your Note:</span> {userAnalysis.note || 'N/A'}</p>
+                  <p><span>Your Scale:</span> {userAnalysis.scale || 'N/A'}</p>
+
+                  <p><span>Original Pitch:</span> {originalAnalysis.pitch || 'N/A'}</p>
+                  <p><span>Original Note:</span> {originalAnalysis.note || 'N/A'}</p>
+                  <p><span>Original Scale:</span> {originalAnalysis.scale || 'N/A'}</p>
+
+                  <p><span>Pitch Difference:</span> {item.pitchSemitoneDifference ?? item.semitoneDifference ?? 'N/A'}</p>
+                  <p><span>Key Difference:</span> {item.keySemitoneDifference ?? 'Unknown'}</p>
+                  <p><span>Recommendation:</span> {item.recommendation || 'N/A'}</p>
+
+                  <small>{item.uploadedAt || 'No upload date'}</small>
+                </div>
+              )
+            })}
           </div>
         )}
       </main>

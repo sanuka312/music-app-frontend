@@ -6,5 +6,8 @@
     "build": "npm --prefix music-analyzer-frontend run build",
     "lint": "npm --prefix music-analyzer-frontend run lint",
     "preview": "npm --prefix music-analyzer-frontend run preview"
+  },
+  "dependencies": {
+    "recharts": "^3.8.1"
   }
 }

@@ -29,8 +29,15 @@ function UploadForm() {
     'audio/x-m4a',
   ];
 
+  const MAX_UPLOAD_SIZE_BYTES = 6 * 1024 * 1024; // 6 MB
+
   const validateAudioFile = (file) => {
     if (!file) return false;
+
+    if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+      setErrorMessage('Maximum upload file size is 6 MB.');
+      return false;
+    }
 
     if (!validAudioTypes.includes(file.type)) {
       setErrorMessage('Please select a valid audio file.');
@@ -89,7 +96,19 @@ function UploadForm() {
       setErrorMessage('');
       setUploadProgress(0);
 
-      const responseData = await compareAudio(userAudio, originalAudio);
+      const responseData = await compareAudio(
+        userAudio,
+        originalAudio,
+        (progressEvent) => {
+          if (!progressEvent.total) return;
+
+          const percentCompleted = Math.round(
+            (progressEvent.loaded * 100) / progressEvent.total
+          );
+
+          setUploadProgress(percentCompleted);
+        }
+      );
 
       console.log('COMPARE RESPONSE:', responseData);
 
@@ -226,3 +245,4 @@ function UploadForm() {
 }
 
 export default UploadForm;
+

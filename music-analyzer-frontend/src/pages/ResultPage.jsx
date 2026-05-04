@@ -1,5 +1,6 @@
 import Navbar from '../components/common/Navbar';
 import { useAnalysisContext } from '../context/useAnalysisContext';
+import PitchGraph from '../components/analysis/PitchGraph';
 import '../styles/resultPage.css';
 
 function ResultPage() {
@@ -8,6 +9,11 @@ function ResultPage() {
   const comparison = analysisResult?.data;
   const userAnalysis = comparison?.userAnalysis;
   const originalAnalysis = comparison?.originalAnalysis;
+
+  if (comparison) {
+    console.log("USER ANALYSIS:", userAnalysis);
+    console.log("USER TIMELINE:", userAnalysis?.pitchTimeline);
+  }
 
   if (!comparison) {
     return (
@@ -48,13 +54,29 @@ function ResultPage() {
           <div className="comparison-box">
             <h2>Comparison</h2>
             <p>
-              <strong>Semitone Difference:</strong>{' '}
-              {comparison.semitoneDifference}
+              <strong>Pitch Difference:</strong>{' '}
+              {comparison.pitchSemitoneDifference} semitone(s)
+            </p>
+            <p>
+              <strong>Estimated Key Difference:</strong>{' '}
+              {comparison.keySemitoneDifference ?? 'Unknown'} semitone(s)
             </p>
             <p>
               <strong>Recommendation:</strong>{' '}
               {comparison.recommendation}
             </p>
+          </div>
+
+          <div className="graph-grid">
+            <PitchGraph
+              title="Your Singing Pitch Graph"
+              data={userAnalysis?.pitchTimeline}
+            />
+
+            <PitchGraph
+              title="Original Audio Pitch Graph"
+              data={originalAnalysis?.pitchTimeline}
+            />
           </div>
         </section>
       </main>
